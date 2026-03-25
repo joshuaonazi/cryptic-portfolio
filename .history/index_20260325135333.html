@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>0xYourName — Web3 Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #050a0e;
+    --bg2: #0a1118;
+    --surface: #0f1923;
+    --border: rgba(0,255,180,0.12);
+    --accent: #00ffb3;
+    --accent2: #00cfff;
+    --accent3: #ff6b35;
+    --text: #e8f4f0;
+    --muted: #5a7a70;
+    --mono: 'Space Mono', monospace;
+    --sans: 'Syne', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    overflow-x: hidden;
+  }
+
+  /* GRID BACKGROUND */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,255,180,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,255,180,0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 2.5rem;
+    background: rgba(5,10,14,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 0.95rem;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* SECTIONS */
+  section { position: relative; z-index: 1; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 2.5rem 4rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .hero-tag {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 32px; height: 1px;
+    background: var(--accent);
+    display: inline-block;
+  }
+
+  h1 {
+    font-family: var(--sans);
+    font-size: clamp(3rem, 8vw, 6.5rem);
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.2rem;
+  }
+
+  .name-line { display: block; }
+
+  .highlight {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--accent);
+  }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 520px;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+    font-weight: 400;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #050a0e;
+    padding: 0.8rem 1.8rem;
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: opacity 0.2s, transform 0.2s;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  }
+
+  .btn-primary:hover { opacity: 0.85; transform: translateY(-2px); }
+
+  .btn-ghost {
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 0.8rem 1.8rem;
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    display: inline-block;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  .wallet-badge {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 0.5rem 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 2.5rem;
+  }
+
+  .wallet-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  /* ── SECTION SHELL ── */
+  .section-wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 6rem 2.5rem;
+  }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    max-width: 60px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 3rem;
+    line-height: 1.1;
+  }
+
+  /* ── ABOUT ── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .about-bio {
+    color: #9ab8b0;
+    line-height: 1.85;
+    font-size: 1.05rem;
+  }
+
+  .about-bio p + p { margin-top: 1rem; }
+
+  .focus-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 2rem;
+  }
+
+  .tag {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    padding: 0.35rem 0.9rem;
+    border: 1px solid var(--border);
+    color: var(--accent);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--bg2); }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .skill-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    transition: border-color 0.2s;
+  }
+
+  .skill-card:hover { border-color: var(--accent); }
+
+  .skill-card h3 {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--accent2);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .skill-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .skill-chip {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    padding: 0.25rem 0.6rem;
+    background: rgba(0,255,180,0.06);
+    color: #9ab8b0;
+    border: 1px solid rgba(0,255,180,0.1);
+  }
+
+  /* ── PROJECTS ── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .project-card:hover::before { transform: scaleX(1); }
+  .project-card:hover { transform: translateY(-4px); border-color: rgba(0,255,180,0.25); }
+
+  .project-num {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+
+  .project-card h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+  }
+
+  .project-desc {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.65;
+    margin-bottom: 1.2rem;
+  }
+
+  .project-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .project-links {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .project-link {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    transition: opacity 0.2s;
+  }
+
+  .project-link:hover { opacity: 0.7; }
+
+  /* ── CONTRACTS ── */
+  #contracts { background: var(--bg2); }
+
+  .contracts-list { display: flex; flex-direction: column; gap: 1rem; }
+
+  .contract-row {
+    display: grid;
+    grid-template-columns: auto 1fr auto auto;
+    align-items: center;
+    gap: 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 1.2rem 1.5rem;
+    transition: border-color 0.2s;
+  }
+
+  .contract-row:hover { border-color: rgba(0,255,180,0.25); }
+
+  .chain-badge {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    padding: 0.2rem 0.6rem;
+    background: rgba(0,207,255,0.1);
+    color: var(--accent2);
+    border: 1px solid rgba(0,207,255,0.2);
+    white-space: nowrap;
+  }
+
+  .contract-name {
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  .contract-addr {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+
+  .contract-scan {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--accent);
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+
+  .contract-scan:hover { opacity: 0.7; }
+
+  /* ── EXPERIENCE ── */
+  .timeline { position: relative; padding-left: 2rem; }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: var(--border);
+  }
+
+  .tl-item {
+    position: relative;
+    padding-bottom: 3rem;
+  }
+
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -2rem;
+    top: 0.4rem;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--bg);
+    box-shadow: 0 0 0 4px rgba(0,255,180,0.15);
+  }
+
+  .tl-date {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    margin-bottom: 0.4rem;
+  }
+
+  .tl-role {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.2rem;
+  }
+
+  .tl-org {
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin-bottom: 0.6rem;
+  }
+
+  .tl-desc {
+    color: #7a9a90;
+    font-size: 0.9rem;
+    line-height: 1.65;
+    max-width: 560px;
+  }
+
+  /* ── COMMUNITY ── */
+  #community { background: var(--bg2); }
+
+  .community-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .comm-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    transition: border-color 0.2s;
+  }
+
+  .comm-card:hover { border-color: rgba(0,255,180,0.25); }
+
+  .comm-icon {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .comm-card h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .comm-card p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.65;
+  }
+
+  .comm-meta {
+    margin-top: 1rem;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.06em;
+  }
+
+  /* ── CONTACT ── */
+  .contact-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .contact-cta {
+    font-size: 1.05rem;
+    color: var(--muted);
+    line-height: 1.75;
+  }
+
+  .socials {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .social-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.2rem;
+    border: 1px solid var(--border);
+    text-decoration: none;
+    color: var(--text);
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .social-row:hover { border-color: var(--accent); color: var(--accent); }
+
+  .social-platform {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    min-width: 80px;
+  }
+
+  .social-handle { font-weight: 600; font-size: 0.95rem; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative; z-index: 1;
+  }
+
+  .footer-copy {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+
+  .footer-tag {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+
+  .footer-tag span { color: var(--accent); }
+
+  /* FADE-IN ANIMATION */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.2rem; }
+    .nav-links { display: none; }
+    #hero, .section-wrap { padding-left: 1.2rem; padding-right: 1.2rem; }
+    .about-grid, .contact-inner, .community-grid { grid-template-columns: 1fr; }
+    .contract-row { grid-template-columns: auto 1fr; }
+    .contract-addr, .contract-scan { display: none; }
+    h1 { font-size: 3rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">0xYourName.eth</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contracts">On-Chain</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#community">Community</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-tag">Available for Opportunities</div>
+  <h1>
+    <span class="name-line">Your</span>
+    <span class="name-line highlight">Name</span>
+  </h1>
+  <p class="hero-sub">
+    Web3 Developer · Smart Contract Engineer · Building the decentralized future one block at a time.
+  </p>
+  <div class="hero-actions">
+    <a href="#projects" class="btn-primary">View My Work</a>
+    <a href="#contact" class="btn-ghost">Get In Touch</a>
+  </div>
+  <div class="wallet-badge">
+    <span class="wallet-dot"></span>
+    <span>yourname.eth · 0x1234...abcd</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-wrap fade-in">
+    <div class="section-label">01 · About</div>
+    <h2>Who I Am</h2>
+    <div class="about-grid">
+      <div>
+        <div class="about-bio">
+          <p>
+            [Your bio goes here. Tell the world who you are, where you're based, and what drives you in the Web3 space. Keep it authentic and human.]
+          </p>
+          <p>
+            [Add a second paragraph about your journey into crypto/blockchain — what got you started and what excites you most about the ecosystem.]
+          </p>
+        </div>
+        <div class="focus-tags">
+          <span class="tag">DeFi</span>
+          <span class="tag">NFTs</span>
+          <span class="tag">DAOs</span>
+          <span class="tag">Layer 2</span>
+          <span class="tag">Smart Contracts</span>
+        </div>
+      </div>
+      <div>
+        <div class="about-bio">
+          <p>
+            [Use this space to talk about your values, how you approach building, or what kind of projects you're looking to be part of. Optional but powerful.]
+          </p>
+          <p>
+            [You can also mention your timezone, availability, or preferred ways to collaborate.]
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-wrap fade-in">
+    <div class="section-label">02 · Skills</div>
+    <h2>Tools & Tech</h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h3>Languages</h3>
+        <div class="skill-items">
+          <span class="skill-chip">Solidity</span>
+          <span class="skill-chip">Rust</span>
+          <span class="skill-chip">TypeScript</span>
+          <span class="skill-chip">JavaScript</span>
+          <span class="skill-chip">Python</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Frameworks</h3>
+        <div class="skill-items">
+          <span class="skill-chip">Hardhat</span>
+          <span class="skill-chip">Foundry</span>
+          <span class="skill-chip">Truffle</span>
+          <span class="skill-chip">Next.js</span>
+          <span class="skill-chip">ethers.js</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Chains</h3>
+        <div class="skill-items">
+          <span class="skill-chip">Ethereum</span>
+          <span class="skill-chip">Polygon</span>
+          <span class="skill-chip">Base</span>
+          <span class="skill-chip">Arbitrum</span>
+          <span class="skill-chip">Solana</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Infrastructure</h3>
+        <div class="skill-items">
+          <span class="skill-chip">IPFS</span>
+          <span class="skill-chip">The Graph</span>
+          <span class="skill-chip">Chainlink</span>
+          <span class="skill-chip">OpenZeppelin</span>
+          <span class="skill-chip">wagmi</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-wrap fade-in">
+    <div class="section-label">03 · Projects</div>
+    <h2>What I've Built</h2>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-num">01 ——</div>
+        <h3>Project Name</h3>
+        <p class="project-desc">
+          Short description of what this project does and the problem it solves in the Web3 ecosystem.
+        </p>
+        <div class="project-stack">
+          <span class="skill-chip">Solidity</span>
+          <span class="skill-chip">Hardhat</span>
+          <span class="skill-chip">React</span>
+        </div>
+        <div class="project-links">
+          <a href="#" class="project-link">↗ GitHub</a>
+          <a href="#" class="project-link">↗ Live dApp</a>
+          <a href="#" class="project-link">↗ Etherscan</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-num">02 ——</div>
+        <h3>Project Name</h3>
+        <p class="project-desc">
+          Short description of what this project does and the problem it solves in the Web3 ecosystem.
+        </p>
+        <div class="project-stack">
+          <span class="skill-chip">Foundry</span>
+          <span class="skill-chip">ethers.js</span>
+          <span class="skill-chip">IPFS</span>
+        </div>
+        <div class="project-links">
+          <a href="#" class="project-link">↗ GitHub</a>
+          <a href="#" class="project-link">↗ Live dApp</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-num">03 ——</div>
+        <h3>Project Name</h3>
+        <p class="project-desc">
+          Short description of what this project does and the problem it solves in the Web3 ecosystem.
+        </p>
+        <div class="project-stack">
+          <span class="skill-chip">Rust</span>
+          <span class="skill-chip">Solana</span>
+          <span class="skill-chip">Anchor</span>
+        </div>
+        <div class="project-links">
+          <a href="#" class="project-link">↗ GitHub</a>
+          <a href="#" class="project-link">↗ Live dApp</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTRACTS -->
+<section id="contracts">
+  <div class="section-wrap fade-in">
+    <div class="section-label">04 · On-Chain</div>
+    <h2>Smart Contracts</h2>
+    <div class="contracts-list">
+
+      <div class="contract-row">
+        <span class="chain-badge">Ethereum</span>
+        <span class="contract-name">Contract Name</span>
+        <span class="contract-addr">0xABCD...1234</span>
+        <a href="#" class="contract-scan">↗ Etherscan</a>
+      </div>
+
+      <div class="contract-row">
+        <span class="chain-badge">Polygon</span>
+        <span class="contract-name">Contract Name</span>
+        <span class="contract-addr">0xEFGH...5678</span>
+        <a href="#" class="contract-scan">↗ Polygonscan</a>
+      </div>
+
+      <div class="contract-row">
+        <span class="chain-badge">Base</span>
+        <span class="contract-name">Contract Name</span>
+        <span class="contract-addr">0xIJKL...9012</span>
+        <a href="#" class="contract-scan">↗ Basescan</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-wrap fade-in">
+    <div class="section-label">05 · Experience</div>
+    <h2>Timeline</h2>
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-date">2024 — Present</div>
+        <div class="tl-role">Role Title</div>
+        <div class="tl-org">Company / Protocol / DAO</div>
+        <div class="tl-desc">
+          What you did, built, or contributed here. Keep it punchy and results-focused.
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">2023 — 2024</div>
+        <div class="tl-role">Role Title</div>
+        <div class="tl-org">Company / Protocol / DAO</div>
+        <div class="tl-desc">
+          What you did, built, or contributed here. Keep it punchy and results-focused.
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">2023</div>
+        <div class="tl-role">🏆 Hackathon Win / Notable Contribution</div>
+        <div class="tl-org">Event or Protocol Name</div>
+        <div class="tl-desc">
+          What you built, what track you won, or what the contribution was.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- COMMUNITY -->
+<section id="community">
+  <div class="section-wrap fade-in">
+    <div class="section-label">06 · Community & Spaces</div>
+    <h2>Beyond the Code</h2>
+    <div class="community-grid">
+
+      <div class="comm-card">
+        <div class="comm-icon">🎙️</div>
+        <h3>X Spaces — Host</h3>
+        <p>
+          [Describe the spaces you host — what topics you cover, how frequently you run them, and the kind of conversations you bring to the Web3 community.]
+        </p>
+        <div class="comm-meta">HOSTED · [X / WEEK OR MONTH]</div>
+      </div>
+
+      <div class="comm-card">
+        <div class="comm-icon">🎤</div>
+        <h3>X Spaces — Co-Host</h3>
+        <p>
+          [Describe the spaces you co-host. Who do you collaborate with? What's the recurring theme or audience?]
+        </p>
+        <div class="comm-meta">CO-HOST · [COMMUNITY NAME]</div>
+      </div>
+
+      <div class="comm-card">
+        <div class="comm-icon">🌐</div>
+        <h3>Community Manager</h3>
+        <p>
+          [Name the community you manage, the platform (Discord, Telegram, etc.), and what you do — onboarding, moderation, events, growth, etc.]
+        </p>
+        <div class="comm-meta">[COMMUNITY NAME] · [MEMBER COUNT]</div>
+      </div>
+
+      <div class="comm-card">
+        <div class="comm-icon">✦</div>
+        <h3>Other Involvement</h3>
+        <p>
+          [DAO memberships, ambassador roles, open-source contributions, or anything else that doesn't fit neatly above.]
+        </p>
+        <div class="comm-meta">ADD YOUR ROLE</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-wrap fade-in">
+    <div class="section-label">07 · Contact</div>
+    <h2>Let's Connect</h2>
+    <div class="contact-inner">
+      <div class="contact-cta">
+        <p>
+          Open to collaborations, smart contract work, community partnerships, and interesting conversations about the future of Web3.
+        </p>
+        <br/>
+        <p style="font-family: var(--mono); font-size: 0.82rem; color: var(--accent);">
+          youremail@example.com
+        </p>
+      </div>
+      <div class="socials">
+        <a href="#" class="social-row">
+          <span class="social-platform">Twitter/X</span>
+          <span class="social-handle">@yourhandle</span>
+        </a>
+        <a href="#" class="social-row">
+          <span class="social-platform">GitHub</span>
+          <span class="social-handle">github.com/yourhandle</span>
+        </a>
+        <a href="#" class="social-row">
+          <span class="social-platform">LinkedIn</span>
+          <span class="social-handle">linkedin.com/in/yourname</span>
+        </a>
+        <a href="#" class="social-row">
+          <span class="social-platform">Farcaster</span>
+          <span class="social-handle">@yourhandle</span>
+        </a>
+        <a href="#" class="social-row">
+          <span class="social-platform">Discord</span>
+          <span class="social-handle">yourhandle#0000</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-copy">© 2025 YourName. All rights reserved.</span>
+  <span class="footer-tag">Built on the <span>open web</span></span>
+</footer>
+
+<script>
+  // Intersection observer for fade-in
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
