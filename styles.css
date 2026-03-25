@@ -76,6 +76,40 @@
 
   .nav-links a:hover { color: var(--accent); }
 
+  /* Hamburger Menu */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: space-around;
+    width: 24px;
+    height: 24px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 101;
+  }
+
+  .hamburger-line {
+    width: 100%;
+    height: 2px;
+    background: var(--text);
+    transition: all 0.3s ease;
+    transform-origin: center;
+  }
+
+  .hamburger.active .hamburger-line:nth-child(1) {
+    transform: rotate(45deg) translate(6px, 6px);
+  }
+
+  .hamburger.active .hamburger-line:nth-child(2) {
+    opacity: 0;
+  }
+
+  .hamburger.active .hamburger-line:nth-child(3) {
+    transform: rotate(-45deg) translate(6px, -6px);
+  }
+
   /* SECTIONS */
   section { position: relative; z-index: 1; }
 
@@ -614,8 +648,64 @@
 
   /* RESPONSIVE */
   @media (max-width: 768px) {
-    nav { padding: 1rem 1.2rem; }
-    .nav-links { display: none; }
+    /* Navigation */
+    nav {
+      padding: 1rem 1.2rem;
+      position: relative;
+    }
+
+    .nav-logo {
+      font-size: 0.9rem;
+      z-index: 101;
+    }
+
+    .hamburger {
+      display: flex;
+    }
+
+    .nav-links {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: rgba(5,10,14,0.95);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-top: none;
+      flex-direction: column;
+      gap: 0;
+      padding: 1rem 0;
+      transform: translateY(-10px);
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .nav-links.active {
+      display: flex;
+      transform: translateY(0);
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .nav-links li {
+      width: 100%;
+      text-align: center;
+    }
+
+    .nav-links a {
+      display: block;
+      padding: 0.8rem 1.2rem;
+      font-size: 0.85rem;
+      border-bottom: 1px solid rgba(0,255,180,0.1);
+    }
+
+    .nav-links a:last-child {
+      border-bottom: none;
+    }
+
+    /* Other mobile styles */
     #hero, .section-wrap { padding-left: 1.2rem; padding-right: 1.2rem; }
     .about-grid, .contact-inner, .community-grid { grid-template-columns: 1fr; }
     .contract-row { grid-template-columns: auto 1fr; }
